@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чекер читов для Minecraft</title>
+<meta name="claude:search" content="Страница чекера читов для Minecraft с кнопкой скачивания и порядком проверки. Тёмный пиксельный дизайн в зелёных тонах.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dfe8df;--card:#f6faf4;--text:#17251c;--mute:#48604f;--accent:#2f7d3b;--on:#fff;--edge:#1d4a27;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15201a;--card:#1f2e25;--text:#e6f2e6;--mute:#a3bba9;--accent:#6fd05c;--on:#0e1a11;--edge:#35702c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15201a;--card:#1f2e25;--text:#e6f2e6;--mute:#a3bba9;--accent:#6fd05c;--on:#0e1a11;--edge:#35702c}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Rubik,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:56px 20px}
+h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,10vw,4rem);margin:0 0 16px}
+p{color:var(--mute)}
+button{font:600 1.15rem Rubik,system-ui,sans-serif;background:var(--accent);color:var(--on);border:0;box-shadow:0 6px 0 var(--edge);padding:18px 30px;margin:16px 0 14px;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
+button:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+section{background:var(--card);padding:8px 24px;margin-top:40px}
+li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>MineScan</h1>
+<p>Чекер читов для Minecraft: проверка компьютера игрока.</p>
+<button id="dl">Скачать чекер</button>
+<p id="msg" role="status"></p>
+<section>
+<h2>Как пройти проверку</h2>
+<ol>
+<li>Скачайте чекер по кнопке выше.</li>
+<li>Запустите его по просьбе модератора.</li>
+<li>Дождитесь конца проверки и покажите результат.</li>
+</ol>
+</section>
+</main>
+<script>
+// Вставьте свою ссылку между кавычками
+const LINK = "";
+document.getElementById("dl").onclick = () => {
+  if (LINK) window.open(LINK, "_blank", "noopener");
+  else document.getElementById("msg").textContent = "Ссылка на скачивание пока не добавлена.";
+};
+</script>
+</body>
+</html>
