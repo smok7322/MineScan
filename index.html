@@ -1,49 +1,291 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Чекер читов для Minecraft</title>
-<meta name="claude:search" content="Страница чекера читов для Minecraft с кнопкой скачивания и порядком проверки. Тёмный пиксельный дизайн в зелёных тонах.">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<title>MineScan: чекер читов для Minecraft</title>
+<meta name="claude:search" content="MineScan: новогодняя страница чекера читов для Minecraft. Заставка «Привет», радар, снегопад, кнопка скачивания, порядок проверки, виды читов и вопросы.">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Playfair+Display:ital,wght@1,800&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#dfe8df;--card:#f6faf4;--text:#17251c;--mute:#48604f;--accent:#2f7d3b;--on:#fff;--edge:#1d4a27;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15201a;--card:#1f2e25;--text:#e6f2e6;--mute:#a3bba9;--accent:#6fd05c;--on:#0e1a11;--edge:#35702c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#15201a;--card:#1f2e25;--text:#e6f2e6;--mute:#a3bba9;--accent:#6fd05c;--on:#0e1a11;--edge:#35702c}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Rubik,system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:56px 20px}
-h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.15}
-h1{font-size:clamp(2.4rem,10vw,4rem);margin:0 0 16px}
+:root{color-scheme:light;--bg:#fbf4f4;--card:#fff;--text:#2b0a10;--mute:#71434b;--accent:#c4162e;--on:#fff;--line:#ecd3d6;--snow:#e3a0aa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14070a;--card:#220d12;--text:#fff0f1;--mute:#cfa3a9;--accent:#ff4a5f;--on:#1f0308;--line:#45202a;--snow:#fff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14070a;--card:#220d12;--text:#fff0f1;--mute:#cfa3a9;--accent:#ff4a5f;--on:#1f0308;--line:#45202a;--snow:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+#intro{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-items:center;animation:away .9s 2s forwards}
+#intro span{font:italic 800 clamp(2.8rem,14vw,6rem) Manrope,sans-serif;animation:hello 1.8s both}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+nav strong{margin-right:auto;font:italic 800 1.3rem Manrope,sans-serif}
+a{color:inherit;text-decoration:none}nav a:hover{color:var(--accent)}
+h1,h2{font-style:italic;font-weight:800;line-height:1.15}
+h1{font-size:clamp(2.8rem,9vw,5.2rem);margin:0 0 12px}
+h2{font-size:clamp(1.6rem,5vw,2.2rem);margin:0 0 24px}
 p{color:var(--mute)}
-button{font:600 1.15rem Rubik,system-ui,sans-serif;background:var(--accent);color:var(--on);border:0;box-shadow:0 6px 0 var(--edge);padding:18px 30px;margin:16px 0 14px;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
-button:focus-visible{outline:3px solid var(--text);outline-offset:4px}
-section{background:var(--card);padding:8px 24px;margin-top:40px}
-li{margin-bottom:8px}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:40px;padding:80px 0}
+.hero>div:first-child{flex:1 1 320px;animation:up .8s 2.4s backwards}
+.radar{width:min(280px,100%);aspect-ratio:1;margin:auto;border-radius:50%;border:2px solid var(--accent);background:conic-gradient(transparent 65%,var(--accent)),repeating-radial-gradient(circle,transparent 0 33px,var(--line) 34px 35px),var(--card);animation:spin 4s linear infinite}
+.btn{display:inline-block;margin:8px 10px 0 0;padding:15px 30px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--on);font:italic 800 1rem Manrope,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+#down{background:transparent;color:var(--text)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.cols{display:grid;gap:16px;align-items:start}
+@media (min-width:700px){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols>*,.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cols summary{list-style:none;cursor:pointer;font:italic 800 1.3rem Manrope,sans-serif}
+.cols summary::-webkit-details-marker{display:none}
+.cols summary b{display:block;color:var(--accent);font-size:3rem;line-height:1.2}
+.cols [open]{border-color:var(--accent)}
+.cols h3{margin:0 0 8px;font-style:italic;color:var(--accent)}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{padding:7px 0;border-bottom:1px solid var(--line)}
+.faq details{margin-bottom:12px}.faq summary{cursor:pointer;font-weight:800}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+.js section{opacity:0;transform:translateY(30px);transition:.7s}
+.js section.on{opacity:1;transform:none}
+i{position:fixed;top:-30px;z-index:10;color:var(--snow);font-style:normal;line-height:1;text-shadow:0 0 6px var(--snow);pointer-events:none;animation:fall linear infinite}
+@keyframes hello{0%{opacity:0;transform:scale(.8)}35%,70%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes away{to{opacity:0;visibility:hidden}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{25%{transform:translate(25px,28vh) rotate(90deg)}50%{transform:translate(-15px,56vh) rotate(180deg)}75%{transform:translate(22px,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro,i{display:none}.js section{opacity:1;transform:none}}
+.cube{width:150px;height:150px;margin:60px auto;position:relative;transform-style:preserve-3d;animation:cube 9s linear infinite}
+.cube i{all:unset;position:absolute;inset:0;border:4px solid #ffb3bc;background:repeating-conic-gradient(#d61f38 0 25%,#8f0f22 0 50%) 0 0/50px 50px;box-shadow:inset 0 0 30px #3b0008}
+.cube i:nth-child(1){transform:translateZ(75px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(75px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(75px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes cube{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+h1{font-family:"Dela Gothic One",sans-serif;font-style:normal;font-size:clamp(2.5rem,8vw,4.6rem);color:var(--accent)}
+h2{font-family:"Playfair Display",serif;font-size:clamp(2rem,6vw,2.8rem)}
+.cols summary,nav strong,.cols h3{font-family:"Dela Gothic One",sans-serif;font-style:normal}
+#steps details{text-align:center;border-top:6px solid var(--accent);background:linear-gradient(var(--line),var(--card) 60%)}
+#steps summary em{display:block;font-style:normal;font-size:3rem}
+#cheats summary{font-size:1.05rem;text-align:center;background:var(--accent);color:var(--on);border-radius:10px;padding:14px}
+#cheats li{animation:fly .5s backwards}#cheats li b{display:block;color:var(--accent)}
+#cheats li:nth-child(even){animation-delay:.12s}
+@keyframes fly{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+h2,.btn,#steps summary{font-family:"Dela Gothic One",sans-serif;font-style:normal;font-weight:400}
+h2{font-size:clamp(1.6rem,5vw,2.3rem)}
+.btn{position:relative;overflow:hidden;border-radius:16px;padding:18px 34px}
+a.btn{background:linear-gradient(135deg,color-mix(in srgb,var(--accent),#fff 20%),var(--accent) 55%,color-mix(in srgb,var(--accent),#000 30%));border-color:transparent;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.35);animation:pulse 2s infinite}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:rgba(255,255,255,.45);transform:skewX(-20deg);animation:shine 2.8s infinite}
+#steps details{transition:transform .3s,box-shadow .3s}#steps details:hover{transform:translateY(-8px);box-shadow:0 16px 36px color-mix(in srgb,var(--accent) 35%,transparent)}
+#steps.on details{animation:rise .7s backwards}#steps.on details:nth-child(2){animation-delay:.2s}#steps.on details:nth-child(3){animation-delay:.4s}
+details[open] p{animation:rise .4s}
+.on h2 span{display:inline-block;animation:rise .6s backwards;animation-delay:calc(var(--w)*130ms)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 18px rgba(255,74,95,0)}}
+@keyframes shine{40%,100%{left:130%}}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.94)}}
+body{background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 55%) fixed,var(--bg)}
+#intro{animation-delay:3.2s;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,var(--bg)),var(--bg) 70%);text-align:center}
+#intro small{display:block;font:500 1.1rem Manrope,sans-serif;letter-spacing:.04em;animation:rise .8s backwards}
+#intro b{display:block;font:400 clamp(2.6rem,12vw,5.5rem)/1.3 "Dela Gothic One",sans-serif;color:var(--accent);text-shadow:0 0 40px color-mix(in srgb,var(--accent) 70%,transparent);animation:zoom 1s .5s cubic-bezier(.2,1.5,.4,1) backwards}
+#intro u{display:block;width:220px;height:5px;margin:20px auto;border-radius:5px;background:var(--accent);transform-origin:left;animation:load 2s 1s ease-in-out backwards}
+@keyframes zoom{from{opacity:0;transform:scale(2.2);filter:blur(14px)}}
+@keyframes load{from{transform:scaleX(0)}}
+.hero>div:first-child{animation-delay:3.6s}
+#cheats .cols{gap:28px}
+#cheats .cols>details{background:transparent;border:0;padding:0}
+#cheats summary{background:var(--card);color:var(--text);border:1px solid var(--accent);border-radius:16px;padding:20px;transition:background .3s}
+#cheats summary:hover,#cheats [open] summary{background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+#cheats ul{margin-top:18px}
+#cheats li{background:var(--card);border:0;border-radius:12px;padding:14px 18px;margin-bottom:12px;color:var(--mute);line-height:1.5}
+#cheats li b{color:var(--text);font-weight:800;margin-bottom:4px}
+:root:root{color-scheme:dark;--bg:#1b060b;--card:#300d16;--text:#fff4f5;--mute:color-mix(in srgb,var(--accent) 25%,#ddd);--accent:#ff4a5f;--on:#fff;--line:#54202c;--snow:#fff}
+.btn::after{display:none}
+.btn{vertical-align:top;margin:8px 10px 0 0}
+#steps details{border:1px solid var(--line);border-radius:24px;padding:30px 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card) 65%);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#steps details[open]{border-color:var(--accent)}
+#ask textarea{display:block;width:100%;min-height:120px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 1rem Manrope,sans-serif;margin-bottom:12px}
+#intro{animation-delay:5.3s}
+#intro u{width:min(320px,70vw);height:8px;animation:load 5s linear backwards}
+#pct{display:block;font:400 1.5rem "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.hero>div:first-child{animation-delay:5.7s}
+.stage{position:relative;padding-bottom:30px}
+.stage::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:24px;border-radius:50%;background:var(--accent);filter:blur(18px);animation:glow 3.5s ease-in-out infinite}
+.cube{width:170px;height:170px;animation:cube 10s linear infinite,bob 3.5s ease-in-out infinite}
+.cube i:nth-child(n){border:3px solid #ffd0d5;border-radius:8px;background:linear-gradient(#ffd0d533 2px,transparent 2px) 0 0/100% 33.3%,linear-gradient(90deg,#ffd0d533 2px,transparent 2px) 0 0/33.3% 100%,linear-gradient(135deg,#ff6a7c,#c4162e 45%,#5c0715);box-shadow:inset 0 0 40px #2b0008,0 0 22px var(--accent)}
+.cube i:nth-child(1){transform:translateZ(85px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(85px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(85px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(85px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(85px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(85px)}
+@keyframes bob{50%{translate:0 -22px}}
+@keyframes glow{50%{opacity:.35;transform:scale(.7)}}
+#intro{animation:none;transition:opacity .8s,visibility .8s}
+#intro.done{opacity:0;visibility:hidden}
+.sword{display:block;width:170px;margin:20px auto;rotate:30deg;filter:drop-shadow(0 0 18px var(--accent));animation:sword 3.5s ease-in-out infinite}
+@keyframes sword{50%{translate:0 -22px;rotate:38deg}}
+body{font-size:17px;line-height:1.8}
+p,.cols li{color:color-mix(in srgb,var(--accent) 12%,#fff)}
+.hero p{font-size:1.25rem;color:#fff}
+#intro #pct{animation:none;margin-top:6px;font:400 2.2rem "Dela Gothic One",sans-serif;color:#fff;text-shadow:0 0 20px var(--accent)}
+.sword{width:130px;filter:drop-shadow(0 0 16px var(--accent))}
+.sword .core{animation:core 1.8s ease-in-out infinite}@keyframes core{50%{opacity:.35}}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:var(--accent);box-shadow:0 0 12px var(--accent);z-index:15}
+.js section{transform:translateY(60px) scale(.97);filter:blur(10px);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.js section.on{transform:none;filter:none}
+.on .cols>*{animation:rise .8s backwards}.on .cols>:nth-child(2){animation-delay:.15s}.on .cols>:nth-child(3){animation-delay:.3s}
+section h2::after{content:"";display:block;width:70px;height:6px;border-radius:6px;background:var(--accent);margin-top:12px}
+#gear{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:16;margin:0}
+#panel{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:16;background:var(--card);border:1px solid var(--accent);border-radius:18px;padding:18px;width:230px}
+#panel[hidden]{display:none}
+#panel button{font:800 .9rem Manrope,sans-serif;cursor:pointer;border-radius:10px;border:1px solid var(--line);color:#fff;padding:9px 12px;margin:4px 4px 4px 0}
+.nosnow>i{display:none}
+nav{position:relative;z-index:16}
+#gear{position:static;margin:0;font:800 .9rem Manrope,sans-serif;color:var(--text);background:transparent;border:1px solid var(--accent);border-radius:10px;padding:7px 14px;cursor:pointer}
+#panel{position:absolute;right:0;top:100%;bottom:auto;transform-origin:top right;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:open .45s cubic-bezier(.2,1.5,.4,1)}
+#panel div button{animation:rise .4s backwards}#panel div button:nth-child(2){animation-delay:.07s}#panel div button:nth-child(3){animation-delay:.14s}#panel div button:nth-child(4){animation-delay:.21s}
+@keyframes open{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+.scan{display:block;width:260px;max-width:100%;margin:auto;overflow:visible;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 70%,transparent))}
+.scan .r1,.scan .r2{transform-origin:120px 120px;animation:spin 14s linear infinite}.scan .r2{animation-duration:9s;animation-direction:reverse}
+.scan .beam{animation:beam 2.4s ease-in-out infinite alternate}@keyframes beam{to{transform:translateY(90px)}}
+.scan .ok{stroke-dasharray:1;animation:draw 3.6s ease-in-out infinite}@keyframes draw{0%,15%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+section h2::after{display:none}
+a.btn{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent),#000 45%))}
+.scan .beam{animation:beam 2.4s ease-in-out infinite alternate}
+.scan .ok{animation:draw 2.4s ease-in-out infinite alternate}
+@keyframes draw{0%,8%{stroke-dashoffset:1;opacity:0}12%{opacity:1}90%,100%{stroke-dashoffset:0}}
+html{scroll-behavior:smooth}
+body,.cols>*,#cheats summary,.faq details{transition:background-color .6s,border-color .6s}
+#panel{animation:none;width:260px;padding:20px;border-radius:22px;transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+#panel[hidden]{display:block;visibility:hidden;opacity:0;transform:scale(.5) translateY(-30px)}
+#panel div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#panel div button{margin:0;padding:22px 6px;border:0;border-radius:16px;animation:none;transition:transform .25s,box-shadow .25s}
+#panel div button:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 22px rgba(0,0,0,.45)}
+#panel #snow{width:100%;margin:0;background:var(--line)!important}
+nav a{transition:transform .25s,color .25s}nav a:hover{transform:translateY(-3px)}
+@media (min-width:700px){.cols.rules{grid-template-columns:repeat(2,1fr)}}
+.cols.rules>div{padding:32px;text-align:center;border-radius:24px;border:1px solid var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 24%,var(--card)),var(--card) 70%);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent)}
+.rules h3{font-size:1.6rem}
 </style>
 </head>
 <body>
-<main>
+<div id="intro"><div><small>Добро пожаловать в чекер</small><b>MineScan</b><u></u><span id="pct">0%</span></div></div>
+<div id="bar"></div>
+<div class="wrap">
+<nav><strong>MineScan</strong><a href="#steps">Проверка</a><a href="#cheats">Читы</a><a href="#faq">Вопросы</a><button id="gear" type="button" aria-expanded="false">Оформление</button>
+<div id="panel" hidden><b>Цвет сайта</b><div>
+<button data-c="#ff4a5f,#1b060b,#300d16,#54202c" style="background:linear-gradient(135deg,#ff6b6b,#a80d2c)">Красный</button>
+<button data-c="#4db8ff,#050e1f,#0c1c36,#1a3a63" style="background:linear-gradient(135deg,#4db8ff,#2a44c4)">Синий</button>
+<button data-c="#2fe0a0,#031512,#09261f,#155041" style="background:linear-gradient(135deg,#2fe0a0,#08735f)">Зелёный</button>
+<button data-c="#b57bff,#0f0820,#1d1138,#3b2566" style="background:linear-gradient(135deg,#d08bff,#5a2bc0)">Фиолетовый</button></div>
+<button id="snow" style="background:#444">Снег: вкл/выкл</button></div>
+</nav>
+<header class="hero">
+<div>
 <h1>MineScan</h1>
-<p>Чекер читов для Minecraft: проверка компьютера игрока.</p>
-<button id="dl">Скачать чекер</button>
-<p id="msg" role="status"></p>
-<section>
-<h2>Как пройти проверку</h2>
-<ol>
-<li>Скачайте чекер по кнопке выше.</li>
-<li>Запустите его по просьбе модератора.</li>
-<li>Дождитесь конца проверки и покажите результат.</li>
-</ol>
+<p>Проверка на читы для игроков Minecraft.</p>
+<a class="btn" href="https://disk.yandex.ru/d/VdsGarcXVfynAg" target="_blank" rel="noopener">Скачать MineScan</a>
+<button class="btn" id="down" type="button">Листать вниз ↓</button>
+</div>
+<div class="stage" style="flex:0 1 300px"><svg class="scan" viewBox="0 0 240 240" aria-hidden="true">
+<g class="r1" style="fill:none;stroke:var(--accent)"><circle cx="120" cy="120" r="108" stroke-width="2" stroke-dasharray="90 30 20 30"/><g style="fill:var(--accent)"><circle cx="120" cy="12" r="5"/><circle cx="228" cy="120" r="5"/><circle cx="120" cy="228" r="5"/><circle cx="12" cy="120" r="5"/></g></g>
+<circle class="r2" cx="120" cy="120" r="92" style="fill:none;stroke:var(--accent)" stroke-width="7" stroke-dasharray="4 14" opacity=".6"/>
+<path id="sh" d="M120 52 178 74V122C178 158 154 180 120 194C86 180 62 158 62 122V74Z" style="fill:var(--card);stroke:var(--accent)" stroke-width="6" stroke-linejoin="round"/>
+<path class="ok" d="M92 122 112 142 150 100" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<rect class="beam" x="66" y="76" width="108" height="5" rx="3" style="fill:var(--accent)"/>
+</svg></div>
+</header>
+<section id="steps">
+<h2>Проверка за 3 шага</h2>
+<div class="cols">
+<details><summary><b>1</b>Скачать</summary><p>Нажмите «Скачать MineScan» и сохраните файл.</p></details>
+<details><summary><b>2</b>Запустить</summary><p>Откройте программу на своём компьютере.</p></details>
+<details><summary><b>3</b>Окончательная проверка</summary><p>Администратор проверит, есть ли у вас читы и какие именно, и вынесет решение.</p></details>
+</div>
 </section>
-</main>
+<section id="cheats">
+<h2>Какие читы бывают</h2>
+<p>Нажмите на раздел, чтобы открыть список.</p>
+<div class="cols"><details><summary>Бой</summary><ul><li><b>KillAura</b>сам бьёт всех рядом</li><li><b>AimBot</b>сам наводит прицел</li><li><b>TriggerBot</b>бьёт, когда прицел на враге</li><li><b>Reach</b>бьёт издалека</li><li><b>Hitbox</b>увеличивает зону попадания</li><li><b>AntiKnockback</b>убирает отбрасывание</li><li><b>Criticals</b>делает удары критическими</li><li><b>AutoClicker</b>кликает за игрока</li><li><b>AutoTotem</b>сам берёт тотем в руку</li><li><b>CrystalAura</b>сам ставит и взрывает кристаллы</li></ul></details>
+<details><summary>Движение</summary><ul><li><b>Fly</b>полёт в выживании</li><li><b>SpeedHack</b>ускоряет бег</li><li><b>BunnyHop</b>разгоняет прыжками</li><li><b>NoFall</b>отменяет урон от падения</li><li><b>Scaffold</b>ставит блоки под ногами</li><li><b>Jesus</b>ходьба по воде</li><li><b>Step</b>заход на блоки без прыжка</li><li><b>Spider</b>лазанье по стенам</li><li><b>NoSlow</b>убирает замедление</li><li><b>Timer</b>ускоряет ход игры у клиента</li></ul></details>
+<details><summary>Обзор и мир</summary><ul><li><b>X-Ray</b>видно руду сквозь блоки</li><li><b>ESP</b>подсветка игроков за стенами</li><li><b>Tracers</b>линии к игрокам</li><li><b>NameTags</b>крупные ники и здоровье</li><li><b>FreeCam</b>камера отдельно от тела</li><li><b>ChestStealer</b>мгновенно забирает вещи из сундуков</li><li><b>Nuker</b>ломает блоки вокруг</li><li><b>FastBreak</b>быстрая добыча</li><li><b>FastPlace</b>быстрая установка блоков</li><li><b>AutoMine</b>копает сам</li></ul></details>
+</div>
+</section>
+<section>
+<h2>Перед проверкой</h2>
+<div class="cols"><div><h3>Не выходите</h3><p>Оставайтесь на сервере и не закрывайте игру, пока идёт проверка.</p></div><div><h3>Не удаляйте</h3><p>Не трогайте файлы и моды до окончания проверки.</p></div><div><h3>Будьте на связи</h3><p>Отвечайте администратору и выполняйте правила сервера.</p></div></div>
+</section>
+<section>
+<h2>Правила честной игры</h2>
+<div class="cols rules"><div><h3>Без багов</h3><p>Нашли ошибку на сервере? Сообщите о ней администрации и не пользуйтесь ею ради выгоды.</p></div><div><h3>С уважением</h3><p>Общайтесь с игроками и администрацией так, как хотите, чтобы общались с вами.</p></div></div>
+</section>
+<section id="faq" class="faq">
+<h2>Частые вопросы</h2>
+<details><summary>Что такое MineScan?</summary><p>Чекер для проверки игроков Minecraft на читы.</p></details>
+<details><summary>Кто выносит вердикт?</summary><p>Администратор сервера, после того как посмотрит результат.</p></details>
+<details><summary>Где скачать программу?</summary><p>По кнопке «Скачать MineScan» в начале страницы. Она ведёт на Яндекс Диск.</p></details>
+<details><summary>Что делать, если меня обвинили по ошибке?</summary><p>Спокойно объясните всё администратору и попросите перепроверить результат.</p></details>
+<details><summary>Можно ли удалить читы прямо перед проверкой?</summary><p>Нет. По правилам многих серверов это уже считается нарушением.</p></details>
+<details><summary>Когда запускать MineScan?</summary><p>Когда администратор вашего сервера позвал вас на проверку.</p></details>
+<details><summary>Что делать, если файл не скачивается?</summary><p>Обновите страницу и нажмите кнопку ещё раз. Если не помогло, напишите администратору.</p></details>
+<details><summary>Можно ли отказаться от проверки?</summary><p>Это зависит от правил сервера. Прочитайте их или спросите администрацию.</p></details>
+</section>
+<footer>MineScan, 2026. С наступающим Новым годом! Проект не связан с Mojang и Microsoft.</footer>
+</div>
 <script>
-// Вставьте свою ссылку между кавычками
-const LINK = "";
-document.getElementById("dl").onclick = () => {
-  if (LINK) window.open(LINK, "_blank", "noopener");
-  else document.getElementById("msg").textContent = "Ссылка на скачивание пока не добавлена.";
+document.getElementById("down").onclick = () => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+document.documentElement.classList.add("js");
+const io = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add("on")));
+document.querySelectorAll("section").forEach(s => io.observe(s));
+for (let n = 0; n < 60; n++) {
+  const f = document.createElement("i");
+  const depth = Math.random();
+  f.textContent = depth > .8 ? "❅" : "•";
+  f.setAttribute("aria-hidden", "true");
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.fontSize = 8 + depth * 18 + "px";
+  f.style.opacity = .25 + depth * .65;
+  f.style.animationDuration = 18 - depth * 9 + "s";
+  f.style.animationDelay = -Math.random() * 18 + "s";
+  document.body.append(f);
+}
+document.querySelectorAll("section h2").forEach(h => {
+  h.innerHTML = h.textContent.split(" ").map((w, n) => `<span style="--w:${n}">${w}</span>`).join(" ");
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const line = document.querySelector(".hero p"), text = line.textContent;
+  line.style.minHeight = "3.4em";
+  line.textContent = "";
+  let c = 0;
+  setTimeout(() => {
+    const t = setInterval(() => {
+      line.textContent = text.slice(0, ++c);
+      if (c >= text.length) clearInterval(t);
+    }, 55);
+  }, 6100);
+}
+document.querySelector("#steps summary").onclick = e => {
+  e.preventDefault();
+  window.open(document.querySelector("a.btn").href, "_blank", "noopener");
 };
+const pct = document.getElementById("pct"), start = performance.now();
+const tick = now => {
+  const v = Math.min(100, Math.max(0, Math.floor((now - start) / 50)));
+  pct.textContent = v + "%";
+  if (v < 100) requestAnimationFrame(tick);
+  else setTimeout(() => document.getElementById("intro").classList.add("done"), 300);
+};
+requestAnimationFrame(tick);
+const root = document.documentElement, panel = document.getElementById("panel");
+const paint = c => c.split(",").forEach((v, n) => root.style.setProperty(["--accent","--bg","--card","--line"][n], v));
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+try {
+  if (localStorage.getItem("color2")) paint(localStorage.getItem("color2"));
+  document.body.classList.toggle("nosnow", localStorage.getItem("nosnow") === "true");
+} catch {}
+document.getElementById("gear").onclick = e => { panel.hidden = !panel.hidden; e.target.setAttribute("aria-expanded", !panel.hidden); };
+document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { paint(b.dataset.c); save("color2", b.dataset.c); });
+document.getElementById("snow").onclick = () => save("nosnow", document.body.classList.toggle("nosnow"));
+addEventListener("scroll", () => {
+  document.getElementById("bar").style.width = scrollY / Math.max(1, root.scrollHeight - innerHeight) * 100 + "%";
+});
+document.querySelectorAll('nav a[href^="#"]').forEach(a => a.onclick = e => {
+  e.preventDefault();
+  const target = document.querySelector(a.getAttribute("href"));
+  panel.hidden = true;
+  target.classList.remove("on");
+  target.scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => target.classList.add("on"), 500);
+});
 </script>
 </body>
 </html>
